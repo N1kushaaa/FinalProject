@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if edit %}Edit Car{% else %}Add Car{% endif %} - AutoBridge{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">{% if edit %}Edit Car{% else %}Add New Car{% endif %}</h2>
+    <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="form-group mb-3">
+            {{ form.brand.label(class="form-label") }}
+            {{ form.brand(class="form-control") }}
+        </div>
+        <div class="form-group mb-3">
+            {{ form.model.label(class="form-label") }}
+            {{ form.model(class="form-control") }}
+        </div>
+        <div class="form-group mb-3">
+            {{ form.year.label(class="form-label") }}
+            {{ form.year(class="form-control") }}
+        </div>
+        <div class="form-group mb-3">
+            {{ form.price.label(class="form-label") }}
+            {{ form.price(class="form-control") }}
+        </div>
+        <div class="form-group mb-3">
+            {{ form.description.label(class="form-label") }}
+            {{ form.description(class="form-control", rows="3") }}
+        </div>
+        <div class="form-group mb-3">
+            {{ form.image_url.label(class="form-label") }}
+            {{ form.image_url(class="form-control") }}
+            <small class="text-muted">Optional. Enter an image URL to display the car image.</small>
+        </div>
+        <div class="form-group mb-3">
+            {{ form.contact_number.label(class="form-label") }}
+            {{ form.contact_number(class="form-control") }}
+            <small class="text-muted">Optional. Only visible on car details page.</small>
+        </div>
+        {{ form.submit(class="btn btn-primary") }}
+    </form>
+</div>
+{% endblock %}

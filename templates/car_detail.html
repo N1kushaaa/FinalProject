@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ car.brand }} {{ car.model }} - AutoBridge{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        {% if car.image_url %}
+        <img src="{{ car.image_url }}" class="card-img-top" alt="{{ car.brand }}">
+        {% else %}
+        <img src="{{ url_for('static', filename='images/default_car.jpg') }}" class="card-img-top" alt="No Image">
+        {% endif %}
+        <div class="card-body">
+            <h3>{{ car.brand }} {{ car.model }}</h3>
+            <p><strong>Year:</strong> {{ car.year }}</p>
+            <p><strong>Price:</strong> ${{ '%.2f'|format(car.price) }}</p>
+            <p><strong>Description:</strong> {{ car.description or "No description available." }}</p>
+            {% if car.contact_number %}
+            <p><strong>Contact Number:</strong> {{ car.contact_number }}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
